@@ -17,3 +17,22 @@ An offline **UiPath Studio** automation workflow that organizes files in your lo
 LocalFileOrganizer/
 ├── Main.xaml      # Main automation sequence, mode switch, loop, and file routing logic
 └── project.json   # UiPath project metadata and dependency configuration (UiPath.System.Activities)
+```
+## How to Open in UiPath Studio
+
+1. Clone or download this repository to a folder on your computer (and extract the ZIP if downloaded as an archive)[cite: 12, 13].
+2. Launch **UiPath Studio**[cite: 13].
+3. On the Studio start screen, click **Open a Local Project** (or go to **Home → Open → Local Project**)[cite: 13].
+4. Browse to your cloned repository folder, select **`project.json`**, and click **Open**[cite: 12, 13].
+5. Once loaded, double-click **`Main.xaml`** in the **Project** / **Explorer** panel if it is not already open on the designer canvas[cite: 12, 13].
+
+## How to Run
+
+1. Click **Run** (the Play button) in the top ribbon of **UiPath Studio**[cite: 12, 13].
+2. When the **Automatic Mode Switch** dialog appears, type **`ON`** for continuous watching or **`OFF`** for a single run, then click **OK**[cite: 12].
+3. If you chose **`ON`**, the workflow checks `Downloads` every 5 seconds—click **Stop** in UiPath Studio's top toolbar when you want to stop it[cite: 12].
+
+## Configuration
+
+* **Target Folder (`sourceFolder`):** Defaults to `Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")`. Update its default value in the **Variables** panel in `Main.xaml` to sort a different directory[cite: 12].
+* **Watch Interval:** In `ON` mode, the workflow waits `5` seconds between folder scans (`TimeSpan.FromSeconds(5)`). Edit the **Delay** activity inside `Main.xaml` to change the interval[cite: 12].
